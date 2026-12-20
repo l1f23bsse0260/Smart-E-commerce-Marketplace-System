@@ -202,6 +202,7 @@ button.outline.on { background: #eceeff; color: var(--accent); box-shadow: inset
 .previewbox .pcard { animation: none; }
 .previewbox .pcard:hover { transform: none; }
 
+<<<<<<< HEAD
 /* Smart comparison insights */
 .smart-insights { background: linear-gradient(135deg, #f4f5ff, #ffffff); border: 1px solid #dfe2ff; border-radius: 18px; padding: 22px 24px; margin: 0 0 22px; }
 .smart-insights-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
@@ -213,6 +214,8 @@ button.outline.on { background: #eceeff; color: var(--accent); box-shadow: inset
 .smart-insights li { padding: 5px 0; line-height: 1.5; }
 .smart-note { color: var(--muted); font-size: 12px; margin: 13px 0 0; }
 
+=======
+>>>>>>> 1d119653acb7484bc818f76c0054d18eb24c92f4
 /* Compare */
 .verdict { background: #eceeff; color: #1b2399; padding: 14px 20px; border-radius: 14px; margin-bottom: 22px; font-size: 17px; }
 .cmpgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-bottom: 22px; }

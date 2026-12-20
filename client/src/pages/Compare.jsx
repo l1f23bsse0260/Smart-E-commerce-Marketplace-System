@@ -17,6 +17,7 @@ export default function Compare() {
   const [a, b] = compare;
   const cheaper = a.price === b.price ? null : a.price < b.price ? a : b;
   const diff = Math.abs(a.price - b.price);
+<<<<<<< HEAD
   const priceWinner = a.price === b.price ? null : (a.price < b.price ? a : b);
   const stockWinner = Number(a.stock || 0) === Number(b.stock || 0) ? null : (Number(a.stock || 0) > Number(b.stock || 0) ? a : b);
   const sameCategory = String(a.category || '').toLowerCase() === String(b.category || '').toLowerCase();
@@ -34,6 +35,8 @@ export default function Compare() {
       ? `Both products are from ${a.brand}; compare their individual features and descriptions.`
       : `The products are from different brands: ${a.brand} and ${b.brand}.`
   ];
+=======
+>>>>>>> 1d119653acb7484bc818f76c0054d18eb24c92f4
   const rows = [
     ['Brand', (p) => p.brand],
     ['Category', (p) => p.category],
@@ -45,6 +48,7 @@ export default function Compare() {
   return (
     <>
       <h1 className="pagetitle">Compare products</h1>
+<<<<<<< HEAD
       <section className="smart-insights" aria-labelledby="smart-insights-title">
         <div className="smart-insights-heading">
           <div><span className="smart-kicker">SHOPSPHERE PRODUCT ASSISTANT</span><h2 id="smart-insights-title">Smart comparison insights</h2></div>
@@ -54,6 +58,8 @@ export default function Compare() {
         <ul>{insights.map((insight, index) => <li key={index}>{insight}</li>)}</ul>
         <p className="smart-note">These insights are generated from the product information stored in ShopSphere. They are decision-support suggestions, not a guarantee of product quality.</p>
       </section>
+=======
+>>>>>>> 1d119653acb7484bc818f76c0054d18eb24c92f4
       <div className="verdict">
         {cheaper ? <><b>{cheaper.brand} {cheaper.name}</b> is cheaper by <b>PKR {diff.toLocaleString()}</b>.</> : 'Both products cost the same.'}
       </div>
