@@ -37,10 +37,10 @@ test('product not found', async () => {
   assert.deepEqual(await call({ ids }, { products: [] }), [404, { message: 'Product not found' }]);
 });
 test('Gemini error', async () => {
-  assert.deepEqual(await call({ ids }, { gemini: reply({}, false) }), [502, { message: 'AI summary unavailable' }]);
+  assert.deepEqual(await call({ ids }, { gemini: reply({}, false) }), [200, { summary: 'AI is unavailable. A costs PKR 1; B costs PKR 2.', fallback: true }]);
 });
 test('empty Gemini reply', async () => {
-  assert.deepEqual(await call({ ids }, { gemini: reply({}) }), [502, { message: 'AI summary unavailable' }]);
+  assert.deepEqual(await call({ ids }, { gemini: reply({}) }), [200, { summary: 'AI is unavailable. A costs PKR 1; B costs PKR 2.', fallback: true }]);
 });
 test('incomplete product data', async () => {
   assert.deepEqual(await call({ ids }, { products: [{ name: 'A' }, { name: 'B' }] }), [422, { message: 'Product data is incomplete' }]);

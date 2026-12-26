@@ -10,6 +10,8 @@ const isProductPair = (ids) =>
 
 const hasRequiredData = (p) => Boolean(p.name) && Number.isFinite(p.price) && p.price >= 0;
 
+const fallbackSummary = ([a, b]) => `AI is unavailable. ${a.name} costs PKR ${a.price}; ${b.name} costs PKR ${b.price}.`;
+
 router.post('/compare', async (req, res) => {
   try {
     const { ids } = req.body;
@@ -21,7 +23,12 @@ router.post('/compare', async (req, res) => {
 
     if (!products.every(hasRequiredData)) return res.status(422).json({ message: 'Product data is incomplete' });
 
-    res.json({ summary: await summarizeProducts(products) });
+    try {
+      res.json({ summary: await summarizeProducts(products) });
+    } catch (err) {
+      console.error(err.message);
+      res.json({ summary: fallbackSummary(products), fallback: true });
+    }
   } catch (err) {
     console.error(err.message);
     res.status(502).json({ message: 'AI summary unavailable' });
