@@ -2,6 +2,7 @@
 import { Link } from 'react-router-dom';
 import { useApp } from '../context.jsx';
 import ProductImg from '../ProductImg.jsx';
+import AiSummary from '../components/AiSummary.jsx';
 import { buildInsights } from '../utils/compareInsights.js';
 
 // FYP-10: Product comparison with Smart Comparison Insights
@@ -65,6 +66,8 @@ export default function Compare() {
           of product quality.
         </p>
       </section>
+
+      <AiSummary key={a._id + b._id} ids={[a._id, b._id]} />
 
       <div className="verdict">
         {cheaper
