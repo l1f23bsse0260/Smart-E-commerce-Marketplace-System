@@ -2,6 +2,7 @@
 import { Link } from 'react-router-dom';
 import { useApp } from '../context.jsx';
 import ProductImg from '../ProductImg.jsx';
+import { buildInsights } from '../utils/compareInsights.js';
 
 // FYP-10: Product comparison with Smart Comparison Insights
 export default function Compare() {
@@ -24,31 +25,7 @@ export default function Compare() {
   const cheaper = a.price === b.price ? null : a.price < b.price ? a : b;
   const diff = Math.abs(a.price - b.price);
 
-  const priceWinner = a.price === b.price ? null : (a.price < b.price ? a : b);
-
-  const stockWinner =
-    Number(a.stock || 0) === Number(b.stock || 0)
-      ? null
-      : (Number(a.stock || 0) > Number(b.stock || 0) ? a : b);
-
-  const sameCategory =
-    String(a.category || '').toLowerCase() ===
-    String(b.category || '').toLowerCase();
-
-  const insights = [
-    priceWinner
-      ? `${priceWinner.name} offers the lower price, saving PKR ${diff.toLocaleString()} compared with the other product.`
-      : 'Both products have the same listed price.',
-    sameCategory
-      ? `Both products belong to the ${a.category || 'same'} category, so price and availability may be useful deciding factors.`
-      : `These products are from different categories (${a.category || 'uncategorized'} and ${b.category || 'uncategorized'}), so choose based on your intended use.`,
-    stockWinner
-      ? `${stockWinner.name} currently has more listed stock (${Number(stockWinner.stock || 0)} units).`
-      : 'Both products have the same listed stock quantity.',
-    a.brand === b.brand
-      ? `Both products are from ${a.brand}; compare their individual features and descriptions.`
-      : `The products are from different brands: ${a.brand} and ${b.brand}.`
-  ];
+  const insights = buildInsights(a, b);
 
   const rows = [
     ['Brand', (p) => p.brand],
