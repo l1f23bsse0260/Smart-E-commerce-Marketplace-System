@@ -7,7 +7,7 @@ import aiRoutes from '../src/routes/ai.js';
 const realFetch = globalThis.fetch;
 const ids = ['a'.repeat(24), 'b'.repeat(24)];
 
-async function call(body, { products = [{ name: 'A' }, { name: 'B' }], gemini } = {}) {
+async function call(body, { products = [{ name: 'A', price: 1 }, { name: 'B', price: 2 }], gemini } = {}) {
   Product.find = () => ({ select: () => ({ lean: async () => products }) });
   globalThis.fetch = async () => gemini;
   const app = express();
@@ -41,4 +41,7 @@ test('Gemini error', async () => {
 });
 test('empty Gemini reply', async () => {
   assert.deepEqual(await call({ ids }, { gemini: reply({}) }), [502, { message: 'AI summary unavailable' }]);
+});
+test('incomplete product data', async () => {
+  assert.deepEqual(await call({ ids }, { products: [{ name: 'A' }, { name: 'B' }] }), [422, { message: 'Product data is incomplete' }]);
 });
